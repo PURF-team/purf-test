@@ -11,13 +11,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,400;0,18..144,600;1,18..144,400;1,18..144,800&display=swap" rel="stylesheet">
+<style>
+/* Main font: IvyStyle TW. Uses the copy installed on the viewer's computer, or the web files in assets/fonts/ once added. */
+@font-face{font-family:"IvyStyle TW";font-style:normal;font-weight:400;font-display:swap;src:local("IvyStyle TW"),local("IvyStyleTW-Regular"),url(assets/fonts/ivystyle-tw-regular.woff2) format("woff2")}
+@font-face{font-family:"IvyStyle TW";font-style:italic;font-weight:400;font-display:swap;src:local("IvyStyle TW Italic"),local("IvyStyleTW-Italic"),url(assets/fonts/ivystyle-tw-italic.woff2) format("woff2")}
+@font-face{font-family:"IvyStyle TW";font-style:normal;font-weight:700 900;font-display:swap;src:local("IvyStyle TW Bold"),local("IvyStyleTW-Bold"),url(assets/fonts/ivystyle-tw-bold.woff2) format("woff2")}
+@font-face{font-family:"IvyStyle TW";font-style:italic;font-weight:700 900;font-display:swap;src:local("IvyStyle TW Bold Italic"),local("IvyStyleTW-BoldItalic"),url(assets/fonts/ivystyle-tw-bold-italic.woff2) format("woff2")}
+</style>
 <link rel="preload" as="image" href="assets/may-each-day.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --plum:#4b3450;          /* deep tone taken from the artwork shadows */
   --lilac:#cdbfca;
-  --serif:"Merriweather",Georgia,"Times New Roman",serif;
+  --serif:"IvyStyle TW","Merriweather",Georgia,"Times New Roman",serif;
   --strip:rgba(255,255,255,.22);
 }
 html,body{height:100%}
@@ -66,12 +73,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .screen.tint{background:linear-gradient(180deg,rgba(75,52,80,.10),rgba(75,52,80,.22))}
 form{width:min(100%,440px);display:flex;flex-direction:column}
 label,.lead{font:italic 800 clamp(19px,5vw,23px)/1.35 var(--serif);text-shadow:0 1px 14px rgba(75,52,80,.35)}
-.lead{margin:34px 0 26px;font-weight:400;font-style:normal;font-size:clamp(17px,4.4vw,19px);line-height:1.55}
+.lead{margin:28px 0 22px;font-weight:400;font-style:normal;font-size:clamp(17px,4.4vw,19px);line-height:1.55}
 .field{margin-top:12px;width:100%;border:1px solid rgba(255,255,255,.8);border-radius:16px;background:rgba(255,255,255,.82);
   color:var(--plum);font:400 17px/1.5 var(--serif);padding:14px 16px;transition:background .2s,box-shadow .2s}
 .field::placeholder{color:#8f7c91;font-style:italic}
 .field:focus{outline:none;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
-textarea.field{min-height:170px;resize:vertical}
+textarea.field{min-height:130px;resize:vertical}
 .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;min-height:20px;text-shadow:0 1px 8px rgba(75,52,80,.4)}
 .err{font-style:italic}
 .submit{margin-top:22px;align-self:center}
@@ -81,6 +88,8 @@ textarea.field{min-height:170px;resize:vertical}
 .back{position:absolute;top:max(18px,env(safe-area-inset-top));left:18px;z-index:3;width:42px;height:42px;border-radius:50%;
   border:1.4px solid rgba(255,255,255,.8);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
 .hp{position:absolute;left:-9999px}
+.s2 .main{justify-content:safe center;padding-top:max(76px,env(safe-area-inset-top))}
+.s2 .strip{min-height:120px}
 
 /* screen 4 thanks */
 .thanks{font:italic 800 clamp(26px,7vw,40px)/1.3 var(--serif);text-align:center;text-shadow:0 2px 20px rgba(75,52,80,.3);max-width:560px}
@@ -90,18 +99,25 @@ textarea.field{min-height:170px;resize:vertical}
 .s4.on .thanks{animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) backwards}
 .again{margin-top:34px;font:italic 400 15px var(--serif);color:#fff;opacity:.85;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
-/* showreel pop-up */
-.pop-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;
-  background:rgba(60,40,66,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+/* showreel bottom sheet */
+.pop-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(60,40,66,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .5s}
 .pop-wrap.on{opacity:1;visibility:visible;transition:opacity .35s}
-.pop{position:relative;width:min(92vw,calc((100vh - 120px)*.8),520px);transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.pop-wrap.on .pop{transform:none}
-.pop h2{font:italic 800 clamp(17px,4.4vw,20px)/1.35 var(--serif);text-align:center;margin:0 auto 14px;max-width:90%}
-.pop video{display:block;width:100%;aspect-ratio:4/5;border-radius:22px;background:#2b1f2e;box-shadow:0 30px 70px -20px rgba(40,25,45,.6)}
-.close{position:absolute;top:-6px;right:-6px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--plum);
-  cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(40,25,45,.3);top:auto;bottom:calc(100% - 4px);right:0;transform:translateY(-8px)}
-
+.sheet{position:relative;width:100%;max-width:560px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(236,226,234,.86);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.6);border-bottom:0;
+  padding:12px 20px max(22px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px -20px rgba(40,25,45,.45);
+  transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
+.pop-wrap.on .sheet{transform:translateY(var(--drag,0px))}
+.sheet.dragging{transition:none}
+.grab{display:block;width:100%;height:26px;border:0;background:none;cursor:grab;position:relative}
+.grab::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(75,52,80,.35)}
+.sheet h2{font:italic 800 clamp(18px,4.6vw,22px)/1.35 var(--serif);color:var(--plum);text-align:center;margin:2px 44px 16px}
+.sheet video{display:block;width:100%;max-height:calc(94vh - 120px);aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#2b1f2e}
+.close:focus:not(:focus-visible){outline:none}
+.close{position:absolute;top:30px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(75,52,80,.1);color:var(--plum);
+  cursor:pointer;display:grid;place-items:center}
 @media (min-width:900px){
   .strip{min-height:170px}
   .logos img{height:28px}
@@ -131,9 +147,11 @@ textarea.field{min-height:170px;resize:vertical}
     <form id="ideaForm" novalidate>
       <label for="name">Your name:</label>
       <input class="field" id="name" name="name" autocomplete="name" maxlength="80" placeholder="Type your name" required>
+      <label for="brand" style="margin-top:22px">Your brand:</label>
+      <input class="field" id="brand" name="brand" autocomplete="organization" maxlength="80" placeholder="Type your brand">
       <p class="lead">Let us help you craft a project that’s perfect for you in 2027.</p>
-      <label for="idea">Share your first idea here!</label>
-      <textarea class="field" id="idea" name="idea" maxlength="500" placeholder="The crazier the better ✦" required></textarea>
+      <label for="idea">Share your first idea or anything we can help!</label>
+      <textarea class="field" id="idea" name="idea" maxlength="500" placeholder="All ideas are welcome, no matter how small, big, or crazy they are!" required></textarea>
       <div class="meta"><span class="err" id="err" role="alert"></span><span id="len">0/500</span></div>
       <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="link submit" id="send" type="submit">Make it happen with us!
@@ -150,7 +168,7 @@ textarea.field{min-height:170px;resize:vertical}
 <!-- 4 · Thank you -->
 <section class="screen s4 tint" id="s4" aria-label="Thank you">
   <div class="main">
-    <p class="thanks" tabindex="-1" id="thanksMsg">Your first idea is well received.<span>We’ll be in touch soon!</span></p>
+    <p class="thanks" tabindex="-1" id="thanksMsg">Your idea is well received.<span>We’ll be in touch soon!</span></p>
     <button class="again" type="button" data-go="1">Back to the start</button>
   </div>
   <div class="strip">
@@ -160,7 +178,8 @@ textarea.field{min-height:170px;resize:vertical}
 
 <!-- 3 · Showreel pop-up -->
 <div class="pop-wrap" id="reel" role="dialog" aria-modal="true" aria-labelledby="reelTitle" aria-hidden="true">
-  <div class="pop">
+  <div class="sheet" id="sheet">
+    <button class="grab" id="grab" type="button" aria-label="Close"></button>
     <h2 id="reelTitle">A collection of moments we found perfect from last year.</h2>
     <video id="reelVideo" src="assets/showreel.mp4" poster="assets/showreel-poster.jpg" controls playsinline preload="none"></video>
     <button class="close" id="closeReel" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l12 12M13 1 1 13"/></svg></button>
@@ -194,6 +213,13 @@ textarea.field{min-height:170px;resize:vertical}
   $('openReel').addEventListener('click',openReel);
   $('closeReel').addEventListener('click',closeReel);
   reel.addEventListener('click',function(e){if(e.target===reel)closeReel()});
+  $('grab').addEventListener('click',closeReel);
+  /* drag the sheet down to close */
+  var sheet=$('sheet'),y0=null,dy=0;
+  function down(e){if(e.target.tagName==='VIDEO')return;y0=e.clientY;dy=0;sheet.classList.add('dragging');}
+  function move(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);sheet.style.setProperty('--drag',dy+'px');}
+  function up(){if(y0===null)return;y0=null;sheet.classList.remove('dragging');sheet.style.setProperty('--drag','0px');if(dy>90)closeReel();}
+  sheet.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
   if(location.hash==='#reel'){go(2);setTimeout(openReel,50);}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&reel.classList.contains('on'))closeReel()});
 
@@ -203,13 +229,15 @@ textarea.field{min-height:170px;resize:vertical}
   name.addEventListener('input',function(){err.textContent=''});
   $('ideaForm').addEventListener('submit',function(e){
     e.preventDefault(); if(sending) return;
-    var n=name.value.trim(), t=idea.value.trim();
+    var n=name.value.trim(), b=$('brand').value.trim(), t=idea.value.trim();
     if(!n){err.textContent='Please tell us your name.';name.focus();return;}
     if(t.length<3){err.textContent='Tell us a little more first ✦';idea.focus();return;}
     // "category" carries the name too, so names are kept even before the Sheet script is updated
-    var data={name:n,idea:t,category:n,words:[],email:'',website:$('website').value,page:location.href,ua:navigator.userAgent};
+    // brand is saved in the Name column as "Name (Brand)", so no Sheet script change is needed
+    var who=b?n+' ('+b+')':n;
+    var data={name:who,brand:b,idea:t,category:who,words:[],email:'',website:$('website').value,page:location.href,ua:navigator.userAgent};
     sending=true;btn.setAttribute('aria-busy','true');err.textContent='';
-    function ok(){sending=false;btn.removeAttribute('aria-busy');name.value='';idea.value='';$('len').textContent='0/500';go(4);}
+    function ok(){sending=false;btn.removeAttribute('aria-busy');name.value='';$('brand').value='';idea.value='';$('len').textContent='0/500';go(4);}
     function fail(){sending=false;btn.removeAttribute('aria-busy');err.textContent='Hmm, that didn’t send. Please try again.';}
     if(demo){setTimeout(ok,700);return;}
     var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){ctrl&&ctrl.abort()},15000);
